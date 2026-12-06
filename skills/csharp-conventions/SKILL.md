@@ -16,6 +16,7 @@ description: Apply Kevin Watkins' C# conventions when writing, changing or revie
 - Use camelCase for private fields without an underscore prefix.
 - Keep one type per file, named after the type. Generic variants may share a file. Put nested types last.
 - Put braces on separate lines, including empty blocks. Put XML summary tags on separate lines from their text.
+- For primary constructors, omit migrated constructor boilerplate from remarks. Keep parameter documentation and meaningful remarks.
 - Prefer readable null, type and property patterns over repeated checks, member access and casts in conditions.
 
 ## Projects

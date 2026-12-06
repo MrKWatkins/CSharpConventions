@@ -42,7 +42,7 @@ uv run pytest
 ```
 
 The tests pack the package, restore consumers from a temporary local NuGet feed, and check both compilation and package contents. No publication is required. Tests require the
-.NET 10 SDK. NUnit smoke tests also use nuget.org or packages already available in the NuGet cache.
+.NET 11 SDK. NUnit smoke tests also use nuget.org or packages already available in the NuGet cache.
 
 ## Licence
 

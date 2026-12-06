@@ -71,7 +71,7 @@ def consumer(tmp_path, feed, environment):
         ElementTree.SubElement(versions.getroot().find("ItemGroup"), "PackageVersion", Include=PACKAGE, Version=VERSION)
         versions.write(tmp_path / "Directory.Packages.props", encoding="unicode")
         (tmp_path / "Directory.Build.props").write_text(f'''<Project>
-<PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+<PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>
 <ItemGroup><PackageReference Include="{PACKAGE}" PrivateAssets="all" /></ItemGroup>
 </Project>''')
         directory = tmp_path / "src" / name
@@ -360,7 +360,7 @@ def test_sourcelink_uses_sdk_and_package_metadata_contains_commit(consumer, envi
         assert repository.get("url").removesuffix(".git") == "https://github.com/MrKWatkins/Example"
         assert f'commit="{commit}"' in manifest
         assert "Microsoft.SourceLink.GitHub" not in manifest
-    sourcelink = json.loads((project.parent / "obj/Release/net10.0/Example.sourcelink.json").read_text())
+    sourcelink = json.loads((project.parent / "obj/Release/net11.0/Example.sourcelink.json").read_text())
     assert any(f"/Example/{commit}/" in url for url in sourcelink["documents"].values())
 
 
